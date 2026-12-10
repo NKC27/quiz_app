@@ -1,41 +1,51 @@
-# JavaScript Quiz App
+# JavaScript Quiz
 
-A modern and interactive quiz application that tests your JavaScript knowledge with a series of questions. The app includes a timer, a high scores feature, and smooth animations for a seamless user experience.
+A short timed quiz on JavaScript basics. You get 30 seconds to answer ten multiple-choice questions, and you can save your score to a high score table at the end.
 
-Check out the live version here: url('https://nkc27.github.io/quiz_app/')
+**Live site:** https://nkc27.github.io/quiz_app/
 
----
+![A quiz question with four answer buttons and the timer above](docs/screenshots/question.png)
 
-## Features
+## What it does
 
-- **Timed Quiz:** Each question must be answered before the timer runs out. If the timer reaches zero, the game ends.
-- **High Scores:** At the end of the quiz, users can save their scores and view a leaderboard of high scores.
-- **Dynamic Question Navigation:** Navigate through 10 JavaScript questions with intuitive feedback on answers.
-- **Modern Design:** A sleek, responsive interface with animations and effects for a great user experience.
+- Starts from a menu where you can begin the quiz or view the high scores.
+- Shows one question at a time with four answers. Picking an answer moves straight on to the next question.
+- Runs a single 30-second timer for the whole quiz. When it reaches zero, the quiz ends, however many questions you've answered.
+- At the end, shows your score and lets you save it under your name.
+- Keeps the high scores in the browser's local storage and shows the top ten, highest first.
 
----
+<p align="center">
+  <img src="docs/screenshots/end.png" alt="The end screen with the score and a name field" width="48%">
+  &nbsp;
+  <img src="docs/screenshots/highscores.png" alt="The high score table, sorted from highest to lowest" width="48%">
+</p>
 
-## Technologies Used
+On a phone the answers stack into a single column, so each one is easy to tap.
 
-- **HTML5**
-- **CSS3**
-- **JavaScript (Vanilla)**
-- **Local Storage** (for saving high scores)
+<p align="center">
+  <img src="docs/screenshots/mobile-question.png" alt="The quiz on a phone, with the answers stacked" width="260">
+</p>
 
----
+## How it's built
 
-## How to Use
+It's plain HTML, CSS and JavaScript, with no framework and no build step. Everything is in three files:
 
-1. Clone or download the repository.
-2. Open the `index.html` file in your browser to start the app.
-3. On the start screen:
-   - Click **Start Quiz** to begin.
-   - Click **View High Scores** to see the leaderboard.
-4. Answer the questions before the timer runs out for each.
-5. At the end of the quiz:
-   - Enter your name and save your score.
-   - Restart the quiz if desired.
+```
+index.html   the four screens: menu, quiz, end and high scores
+script.js    the questions, the timer, scoring and the high score table
+styles.css   layout and animations
+```
 
----
+All four screens are in the page from the start. Moving between them just hides every screen and shows the one you want. The questions are an array of objects, each holding the question, its answers and the index of the correct answer, so adding a question means adding one more object.
 
-## File Structure
+## Things I fixed when I came back to it
+
+This was one of my early projects. When I came back to it, I found a few things I'd do differently now:
+
+- **The high score table could run code.** The names were added to the page as HTML, so a name like `<img src=x onerror=alert(1)>` would have run as code when the table loaded. Each name is now set as plain text, so it shows up exactly as typed.
+- **The high scores weren't sorted.** They were listed in the order they were saved. They're now sorted from highest to lowest, and only the top ten are shown.
+- **The answer buttons ran into each other.** They're now laid out in a grid with space between them, two across on a computer and one per row on a phone.
+
+## Running it locally
+
+Download or clone the repository and open `index.html` in a browser. There's nothing to install.

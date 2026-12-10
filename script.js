@@ -71,6 +71,8 @@ const questions = [
   },
 ];
 
+const MAX_HIGH_SCORES = 10;
+
 let currentQuestion = 0;
 let score = 0;
 let timer = 30;
@@ -164,9 +166,16 @@ function showHighScores() {
   switchView('highscores');
   const highScores = JSON.parse(localStorage.getItem('highScores')) || [];
   const highScoresList = document.getElementById('highscores-list');
-  highScoresList.innerHTML = highScores
-    .map((score) => `<li>${score.name}: ${score.score}</li>`)
-    .join('');
+  const topScores = [...highScores]
+    .sort((a, b) => b.score - a.score)
+    .slice(0, MAX_HIGH_SCORES);
+  highScoresList.replaceChildren(
+    ...topScores.map((entry) => {
+      const item = document.createElement('li');
+      item.textContent = `${entry.name}: ${entry.score}`;
+      return item;
+    }),
+  );
 }
 
 function showMenu() {

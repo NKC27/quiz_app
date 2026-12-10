@@ -3,15 +3,18 @@
 }
 
 body {
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Poppins', system-ui, sans-serif;
   margin: 0;
   padding: 0;
   background: linear-gradient(135deg, #4facfe, #00f2fe);
   background-image: url('https://cdn.pixabay.com/photo/2022/09/09/16/50/ai-generated-7443431_1280.jpg');
+  background-size: cover;
+  background-position: center;
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh;
+  min-height: 100vh;
+  padding: 16px;
   color: #fff;
 }
 
@@ -27,6 +30,51 @@ body {
   flex-direction: column;
   justify-content: center;
   align-items: center;
+}
+
+#app > div {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+#app > div.hidden {
+  display: none;
+}
+
+#question {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
+
+#answers {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+@media (max-width: 480px) {
+  #answers {
+    grid-template-columns: 1fr;
+  }
+}
+
+#highscores-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 8px;
+  width: 100%;
+  font-size: 18px;
+}
+
+#highscores-list li {
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 h1, h2 {
@@ -81,11 +129,12 @@ input {
   padding: 10px;
   border-radius: 8px;
   border: none;
-  margin: 20px 0;
+  margin: 8px 0;
+  font-size: 16px;
 }
 
 #timer {
   font-size: 24px;
-  margin-bottom: 20px;
+  margin-bottom: 8px;
   animation: fadeIn 0.5s ease-in;
 }
